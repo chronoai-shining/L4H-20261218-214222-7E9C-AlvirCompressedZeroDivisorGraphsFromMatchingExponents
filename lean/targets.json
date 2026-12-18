@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-214222-7E9C-AlvirCompressedZeroDivisorGraphsFromMatchingExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c41d68d8a737801dd7fe80bba6a50fd0ac051db8ccc01538c77f71474e135e45",
+      "source": {
+        "revision": "3bf128f540f8a9bb3eedcf31fb8b0c928a60e334",
+        "path": "README.md",
+        "sha256": "90a05dfd7d452418a1a5e47b133b06909026fb05fe39fac6cbeb892aadf92147",
+        "authors": [
+          "Rachael Alvir"
+        ],
+        "locator": "arXiv version 1, Section 4, Conjecture 14, page 8. The explicit definition of the compressed graph is on page 1.",
+        "prior_credit": "Rachael Alvir posed Conjecture 14 and proved the corresponding sufficient condition for principal ideals in Theorem 8."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $D_1$ and $D_2$ be unique factorization domains, and let $I_1\\subset D_1$ and $I_2\\subset D_2$ be nonzero proper ideals that are not maximal. Let $\\Lambda$ be any index set. For each $\\alpha\\in\\Lambda$, let $Q_\\alpha$ be the number of irreducible factors listed in that row, with positive integer exponents $s_{\\alpha k}$ for $1\\le k\\le Q_\\alpha$. Suppose there are irreducibles $p_{\\alpha k}\\in D_1$ and $q_{\\alpha k}\\in D_2$, pairwise nonassociate within each product, with the following equalities of sets.\n$$\nI_1=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}p_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle,\\qquad\nI_2=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}q_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle.\n$$\nMust the compressed zero-divisor graphs $\\Gamma_C(D_1/I_1)$ and $\\Gamma_C(D_2/I_2)$ be isomorphic?",
+          "title": "Alvir’s Conjecture 14 on compressed zero-divisor graphs of quotient rings",
+          "value": "The question tests whether the exponent data that determine the compressed graph for a principal ideal also suffice for covers by principal ideals."
+        },
+        "zh": {
+          "statement": "设 $D_1$ 和 $D_2$ 是唯一分解整环，$I_1\\subset D_1$ 和 $I_2\\subset D_2$ 是非零、非极大的真理想。任取指标集 $\\Lambda$。对每个 $\\alpha\\in\\Lambda$，设对应一项列出 $Q_\\alpha$ 个不可约因子，其指数为正整数 $s_{\\alpha k}$（$1\\le k\\le Q_\\alpha$）。假设存在不可约元 $p_{\\alpha k}\\in D_1$ 和 $q_{\\alpha k}\\in D_2$，在每个乘积内两两不相伴，且有如下集合等式。\n$$\nI_1=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}p_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle,\\qquad\nI_2=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}q_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle.\n$$\n压缩零因子图 $\\Gamma_C(D_1/I_1)$ 和 $\\Gamma_C(D_2/I_2)$ 是否必然同构？",
+          "title": "Alvir 猜想 14：商环压缩零因子图的同构",
+          "value": "对主理想，生成元分解中的指数足以确定压缩零因子图。本题询问任意理想写成主理想的并集时，逐项匹配指数是否仍然足够。"
+        }
+      }
+    }
+  }
 }
