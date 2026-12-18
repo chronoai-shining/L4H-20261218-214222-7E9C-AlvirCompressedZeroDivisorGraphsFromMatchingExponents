@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c41d68d8a737801dd7fe80bba6a50fd0ac051db8ccc01538c77f71474e135e45",
-      "source": {
-        "revision": "2b42e13cf3c3ce510cfd6065de419d0f7a7a39df",
-        "path": "README.md",
-        "sha256": "4c0682e4feaffedf1ccb99cd355a5a5d4be2cc096956782c3ae8800913196004",
-        "authors": [
-          "Rachael Alvir"
-        ],
-        "locator": "arXiv version 1, Section 4, Conjecture 14, page 8. The explicit definition of the compressed graph is on page 1.",
-        "prior_credit": "Rachael Alvir posed Conjecture 14 and proved the corresponding sufficient condition for principal ideals in Theorem 8."
-      },
       "reading": {
         "en": {
           "statement": "Let $D_1$ and $D_2$ be unique factorization domains, and let $I_1\\subset D_1$ and $I_2\\subset D_2$ be nonzero proper ideals that are not maximal. Let $\\Lambda$ be any index set. For each $\\alpha\\in\\Lambda$, let $Q_\\alpha$ be the number of irreducible factors listed in that row, with positive integer exponents $s_{\\alpha k}$ for $1\\le k\\le Q_\\alpha$. Suppose there are irreducibles $p_{\\alpha k}\\in D_1$ and $q_{\\alpha k}\\in D_2$, pairwise nonassociate within each product, with the following equalities of sets.\n$$\nI_1=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}p_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle,\\qquad\nI_2=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}q_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle.\n$$\nMust the compressed zero-divisor graphs $\\Gamma_C(D_1/I_1)$ and $\\Gamma_C(D_2/I_2)$ be isomorphic?",
@@ -35,7 +23,43 @@
           "title": "Alvir 猜想 14：商环压缩零因子图的同构",
           "value": "对主理想，生成元分解中的指数足以确定压缩零因子图。本题询问任意理想写成主理想的并集时，逐项匹配指数是否仍然足够。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "An empty index type cannot cover zero. A row of length zero produces a unit generator and would make its ideal the whole ring. Distinct vertices are required for edges even when a representative has square zero.",
+        "correspondence": {
+          "conclusion": "There is a bijection between the compressed vertex sets of the two quotient rings that preserves and reflects adjacency on every pair.",
+          "correspondence": "Each pair of covers satisfying the printed conditions gives data for the universally quantified implication. Conversely, any data satisfying its hypotheses represent such covers. The graph helper implements the stated simple-graph isomorphism.",
+          "definitions": "Pages 7–8 use set unions of principal ideals. The target expands each membership as existential divisibility and realizes each page 1 vertex as the annihilator of a nonzero zero-divisor. Adjacency excludes equal vertices.",
+          "hypotheses": "Two UFDs carry nonzero, proper, nonmaximal ideals. The two union expressions share an arbitrary index type, one finite factor count per row, and positive exponents at corresponding positions. Each row consists of pairwise nonassociate irreducibles.",
+          "reviewer": "site-review-uaUhDp2MDNrxWp6A4VFmA_yKZFmhI06_e1Jx2IMGhfg",
+          "scope": "The scope is the one-way conjecture on printed page 8 with the simple graph defined on page 1. The paper’s discussion of loops, the minimality clauses in Conjectures 12 and 13, and preservation of association across distinct rows do not enter its written hypotheses.",
+          "source_statement": "Alvir 2015, arXiv:1508.02432v1, Section 4, printed page 8, Conjecture 14. The words “Then … if we may write” make the second cover a sufficient hypothesis for the proposed isomorphism."
+        },
+        "dependencies": "The static review uses the fixed PDF, its matching text extraction, and Mathlib’s ring, ideal, divisibility and equivalence notation as used in Target.lean. Theorem 8 supplies principal-ideal context. Lean elaboration and kernel verification remain unverified.",
+        "domains": "CommRing, IsDomain and UniqueFactorizationMonoid encode unital commutative UFDs. The two rings and the arbitrary cover index have independent universe parameters. Each row has a finite position type.",
+        "evidence": {
+          "audit_sha256": "f2013c91fdad091b3095cc44a020e0d7ae72917f04f4bc58f3e96d97dd64e626",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33c2c607aabe17dcc6926e14c7b440fe018543c4224f50c075f4b4812daf7e11"
+        },
+        "nonvacuity": "The one-row covers of (4) and (9) in the integers meet all hypotheses with the common exponent 2. Countably infinite matching covers also occur in the written counterexample for the ideals (x,y)^2 and (x,y)^2+(xz) in Q[x,y,z].",
+        "preparer": "site-publication-2b42e13cf3c3ce510cfd6065de419d0f7a7a39df",
+        "reviewer": "site-review-uaUhDp2MDNrxWp6A4VFmA_yKZFmhI06_e1Jx2IMGhfg",
+        "source_sha256": "4c0682e4feaffedf1ccb99cd355a5a5d4be2cc096956782c3ae8800913196004",
+        "target_digest": "c41d68d8a737801dd7fe80bba6a50fd0ac051db8ccc01538c77f71474e135e45"
+      },
+      "source": {
+        "authors": [
+          "Rachael Alvir"
+        ],
+        "locator": "arXiv version 1, Section 4, Conjecture 14, page 8. The explicit definition of the compressed graph is on page 1.",
+        "path": "README.md",
+        "prior_credit": "Rachael Alvir posed Conjecture 14 and proved the corresponding sufficient condition for principal ideals in Theorem 8.",
+        "revision": "2b42e13cf3c3ce510cfd6065de419d0f7a7a39df",
+        "sha256": "4c0682e4feaffedf1ccb99cd355a5a5d4be2cc096956782c3ae8800913196004"
+      },
+      "state": "ready",
+      "target_digest": "c41d68d8a737801dd7fe80bba6a50fd0ac051db8ccc01538c77f71474e135e45"
     }
   }
 }
