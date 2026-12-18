@@ -157,7 +157,7 @@ theorem Alvir.right_no_iso_of_prime {R S : Type*} [CommRing R] [CommRing S]
 
 universe u v w
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u,v,w} := by
+theorem Alvir.disproof : ¬ wishpool_target_prop.{u,v,w} := by
   intro h
   let L := ULift.{u} ℤ[X]
   let R := ULift.{v} ℤ[X]
@@ -282,3 +282,5 @@ theorem wishpool_disproof : ¬ wishpool_target_prop.{u,v,w} := by
   exact Alvir.right_no_iso_of_prime I J hI_prime (ER.symm X) hX hSq
     (h L R I J hI_ne_bot hJ_ne_bot hI_ne_top hJ_ne_top hI_max hJ_max
       Λ size s p q (fun P => P.down.exponent_pos) hp hq hcoverL hcoverR)
+
+theorem wishpool_disproof : ¬ wishpool_target_prop := Alvir.disproof
