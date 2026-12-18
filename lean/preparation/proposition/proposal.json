@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D_1$ and $D_2$ be unique factorization domains",
+      "id": "ambient-ufds",
+      "lean_fragment": "  ∀ (D₁ : Type u) (D₂ : Type v)\n    [CommRing D₁] [IsDomain D₁] [UniqueFactorizationMonoid D₁]\n    [CommRing D₂] [IsDomain D₂] [UniqueFactorizationMonoid D₂],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $I_1\\subset D_1$ and $I_2\\subset D_2$ be nonzero proper ideals that are not maximal.",
+      "id": "ideal-exclusions",
+      "lean_fragment": "    ∀ (I₁ : Ideal D₁) (I₂ : Ideal D₂),\n      I₁ ≠ ⊥ → I₂ ≠ ⊥ → I₁ ≠ ⊤ → I₂ ≠ ⊤ → ¬ I₁.IsMaximal → ¬ I₂.IsMaximal →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Lambda$ be any index set. For each $\\alpha\\in\\Lambda$, let $Q_\\alpha$ be the number of irreducible factors listed in that row, with positive integer exponents $s_{\\alpha k}$ for $1\\le k\\le Q_\\alpha$.",
+      "id": "shared-row-data",
+      "lean_fragment": "      ∀ (Λ : Type w) (size : Λ → ℕ) (s : (α : Λ) → Fin (size α) → ℕ)\n        (p : (α : Λ) → Fin (size α) → D₁) (q : (α : Λ) → Fin (size α) → D₂),\n        (∀ α k, 0 < s α k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose there are irreducibles $p_{\\alpha k}\\in D_1$ and $q_{\\alpha k}\\in D_2$, pairwise nonassociate within each product",
+      "id": "row-factorizations",
+      "lean_fragment": "def Alvir.irreducibleFactorizations {D : Type*} [CommRing D] {Λ : Type*}\n    {size : Λ → ℕ} (p : (α : Λ) → Fin (size α) → D) : Prop :=\n  (∀ α i, Irreducible (p α i)) ∧\n    (∀ α i j, i ≠ j → ¬ Associated (p α i) (p α j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nI_1=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}p_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle,\\qquad\nI_2=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}q_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle.\n$$",
+      "id": "set-union-covers",
+      "lean_fragment": "        Alvir.principalCover I₁ (fun α => ∏ k : Fin (size α), p α k ^ s α k) →\n        Alvir.principalCover I₂ (fun α => ∏ k : Fin (size α), q α k ^ s α k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a commutative ring $R$, the vertices of $\\Gamma_C(R)$ are classes of nonzero zero-divisors under equality of annihilators, where $\\operatorname{ann}_R(a)=\\{b\\in R:ab=0\\}$.",
+      "id": "annihilator-vertices",
+      "lean_fragment": "def Alvir.annihilatorSet {R : Type*} [CommRing R] (a : R) : Set R :=\n  {b | a * b = 0}\n\n/-- A vertex is identified by the common annihilator of its nonzero zero-divisors. -/\ndef Alvir.compressedVertices (R : Type*) [CommRing R] : Type _ :=\n  {A : Set R // ∃ a : R, a ≠ 0 ∧ (∃ b : R, b ≠ 0 ∧ a * b = 0) ∧\n    A = Alvir.annihilatorSet a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct classes are adjacent exactly when their representatives have product zero. This uses the simple graph defined on page 1.",
+      "id": "simple-adjacency",
+      "lean_fragment": "def Alvir.compressedAdjacent (R : Type*) [CommRing R]\n    (A B : Alvir.compressedVertices R) : Prop :=\n  A ≠ B ∧ ∃ a b : R,\n    A.val = Alvir.annihilatorSet a ∧ B.val = Alvir.annihilatorSet b ∧ a * b = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the compressed zero-divisor graphs $\\Gamma_C(D_1/I_1)$ and $\\Gamma_C(D_2/I_2)$ be isomorphic?",
+      "id": "quotient-graph-isomorphism",
+      "lean_fragment": "def Alvir.compressedGraphIso (R : Type u) (S : Type v) [CommRing R] [CommRing S] : Prop :=\n  ∃ f : Alvir.compressedVertices R ≃ Alvir.compressedVertices S,\n    ∀ A B, Alvir.compressedAdjacent R A B ↔ Alvir.compressedAdjacent S (f A) (f B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b42e13cf3c3ce510cfd6065de419d0f7a7a39df",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records both ideal covers and asks whether the quotient graphs are isomorphic, using the simple graph defined on page 1. A proof establishes the implication. A disproof exhibits matching covers whose quotient graphs fail to be isomorphic.",
+      "credit": "Rachael Alvir posed Conjecture 14 in Section 4 of Zero Divisor Graphs of Quotient Rings, arXiv:1508.02432v1, page 8, in 2015. Her Theorem 8 proves the sufficient condition for principal ideals.",
+      "motivation": "For a principal ideal in a unique factorization domain, the exponents in a generator’s irreducible factorization determine the compressed zero-divisor graph of the quotient. Conjecture 14 asks whether matching the exponents one row at a time is sufficient when the ideals are unions of principal ideals.",
+      "statement": "Let $D_1$ and $D_2$ be unique factorization domains, and let $I_1\\subset D_1$ and $I_2\\subset D_2$ be nonzero proper ideals that are not maximal. Let $\\Lambda$ be any index set. For each $\\alpha\\in\\Lambda$, let $Q_\\alpha$ be the number of irreducible factors listed in that row, with positive integer exponents $s_{\\alpha k}$ for $1\\le k\\le Q_\\alpha$. Suppose there are irreducibles $p_{\\alpha k}\\in D_1$ and $q_{\\alpha k}\\in D_2$, pairwise nonassociate within each product, with the following equalities of sets.\n$$\nI_1=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}p_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle,\\qquad\nI_2=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}q_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle.\n$$\nMust the compressed zero-divisor graphs $\\Gamma_C(D_1/I_1)$ and $\\Gamma_C(D_2/I_2)$ be isomorphic?",
+      "title": "Alvir’s Conjecture 14 on compressed zero-divisor graphs of quotient rings"
+    },
+    "zh": {
+      "contribution": "形式化命题记录两个理想的并集表示，采用原文第 1 页定义的简单图。证明须从这些假设推出商环压缩零因子图同构。否证可给出逐项匹配指数、但商环的压缩零因子图不同构的两组并集表示。",
+      "credit": "Rachael Alvir 在 2015 年的《商环的零因子图》（arXiv:1508.02432v1）第 4 节第 8 页提出猜想 14，并在定理 8 中证明了主理想情形的充分条件。",
+      "motivation": "在唯一分解整环中，主理想生成元的不可约分解指数决定商环的压缩零因子图。猜想 14 问，若两个理想各写成主理想的并集，逐项匹配这些指数是否仍足以推出同构。",
+      "statement": "设 $D_1$ 和 $D_2$ 是唯一分解整环，$I_1\\subset D_1$ 和 $I_2\\subset D_2$ 是非零、非极大的真理想。任取指标集 $\\Lambda$。对每个 $\\alpha\\in\\Lambda$，设对应一项列出 $Q_\\alpha$ 个不可约因子，其指数为正整数 $s_{\\alpha k}$（$1\\le k\\le Q_\\alpha$）。假设存在不可约元 $p_{\\alpha k}\\in D_1$ 和 $q_{\\alpha k}\\in D_2$，在每个乘积内两两不相伴，且有如下集合等式。\n$$\nI_1=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}p_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle,\\qquad\nI_2=\\bigcup_{\\alpha\\in\\Lambda}\\left\\langle\\prod_{k=1}^{Q_\\alpha}q_{\\alpha k}^{s_{\\alpha k}}\\right\\rangle.\n$$\n压缩零因子图 $\\Gamma_C(D_1/I_1)$ 和 $\\Gamma_C(D_2/I_2)$ 是否必然同构？",
+      "title": "Alvir 猜想 14：商环压缩零因子图的同构"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-214222-7E9C-AlvirCompressedZeroDivisorGraphsFromMatchingExponents",
+  "review_scope": {
+    "boundary_cases": "An empty index type cannot cover zero. A row of length zero produces a unit generator and would make its ideal the whole ring. Distinct vertices are required for edges even when a representative has square zero.",
+    "correspondence": {
+      "conclusion": "There is a bijection between the compressed vertex sets of the two quotient rings that preserves and reflects adjacency on every pair.",
+      "correspondence": "Each pair of covers satisfying the printed conditions gives data for the universally quantified implication. Conversely, any data satisfying its hypotheses represent such covers. The graph helper implements the stated simple-graph isomorphism.",
+      "definitions": "Pages 7–8 use set unions of principal ideals. The target expands each membership as existential divisibility and realizes each page 1 vertex as the annihilator of a nonzero zero-divisor. Adjacency excludes equal vertices.",
+      "hypotheses": "Two UFDs carry nonzero, proper, nonmaximal ideals. The two union expressions share an arbitrary index type, one finite factor count per row, and positive exponents at corresponding positions. Each row consists of pairwise nonassociate irreducibles.",
+      "reviewer": "site-review-uaUhDp2MDNrxWp6A4VFmA_yKZFmhI06_e1Jx2IMGhfg",
+      "scope": "The scope is the one-way conjecture on printed page 8 with the simple graph defined on page 1. The paper’s discussion of loops, the minimality clauses in Conjectures 12 and 13, and preservation of association across distinct rows do not enter its written hypotheses.",
+      "source_statement": "Alvir 2015, arXiv:1508.02432v1, Section 4, printed page 8, Conjecture 14. The words “Then … if we may write” make the second cover a sufficient hypothesis for the proposed isomorphism."
+    },
+    "dependencies": "The static review uses the fixed PDF, its matching text extraction, and Mathlib’s ring, ideal, divisibility and equivalence notation as used in Target.lean. Theorem 8 supplies principal-ideal context. Lean elaboration and kernel verification remain unverified.",
+    "domains": "CommRing, IsDomain and UniqueFactorizationMonoid encode unital commutative UFDs. The two rings and the arbitrary cover index have independent universe parameters. Each row has a finite position type.",
+    "nonvacuity": "The one-row covers of (4) and (9) in the integers meet all hypotheses with the common exponent 2. Countably infinite matching covers also occur in the written counterexample for the ideals (x,y)^2 and (x,y)^2+(xz) in Q[x,y,z].",
+    "preparer": "site-publication-2b42e13cf3c3ce510cfd6065de419d0f7a7a39df",
+    "reviewer": "site-review-uaUhDp2MDNrxWp6A4VFmA_yKZFmhI06_e1Jx2IMGhfg",
+    "source_sha256": "4c0682e4feaffedf1ccb99cd355a5a5d4be2cc096956782c3ae8800913196004",
+    "target_digest": "c41d68d8a737801dd7fe80bba6a50fd0ac051db8ccc01538c77f71474e135e45"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rachael Alvir"
+    ],
+    "locator": "arXiv version 1, Section 4, Conjecture 14, page 8. The explicit definition of the compressed graph is on page 1.",
+    "path": "README.md",
+    "prior_credit": "Rachael Alvir posed Conjecture 14 and proved the corresponding sufficient condition for principal ideals in Theorem 8.",
+    "revision": "2b42e13cf3c3ce510cfd6065de419d0f7a7a39df",
+    "sha256": "4c0682e4feaffedf1ccb99cd355a5a5d4be2cc096956782c3ae8800913196004"
+  },
+  "source_digest": "4c0682e4feaffedf1ccb99cd355a5a5d4be2cc096956782c3ae8800913196004",
+  "sources": {
+    "README.md": {
+      "sha256": "4c0682e4feaffedf1ccb99cd355a5a5d4be2cc096956782c3ae8800913196004"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u v w\n\ndef Alvir.annihilatorSet {R : Type*} [CommRing R] (a : R) : Set R :=\n  {b | a * b = 0}\n\n/-- A vertex is identified by the common annihilator of its nonzero zero-divisors. -/\ndef Alvir.compressedVertices (R : Type*) [CommRing R] : Type _ :=\n  {A : Set R // ∃ a : R, a ≠ 0 ∧ (∃ b : R, b ≠ 0 ∧ a * b = 0) ∧\n    A = Alvir.annihilatorSet a}\n\n/-- Distinct classes are adjacent when a pair of representatives has product zero. -/\ndef Alvir.compressedAdjacent (R : Type*) [CommRing R]\n    (A B : Alvir.compressedVertices R) : Prop :=\n  A ≠ B ∧ ∃ a b : R,\n    A.val = Alvir.annihilatorSet a ∧ B.val = Alvir.annihilatorSet b ∧ a * b = 0\n\ndef Alvir.compressedGraphIso (R : Type u) (S : Type v) [CommRing R] [CommRing S] : Prop :=\n  ∃ f : Alvir.compressedVertices R ≃ Alvir.compressedVertices S,\n    ∀ A B, Alvir.compressedAdjacent R A B ↔ Alvir.compressedAdjacent S (f A) (f B)\n\n/-- A set union of principal ideals, expressed by divisibility. -/\ndef Alvir.principalCover {D : Type*} [CommRing D] {Λ : Type*}\n    (I : Ideal D) (a : Λ → D) : Prop :=\n  ∀ x : D, x ∈ I ↔ ∃ α : Λ, a α ∣ x\n\ndef Alvir.irreducibleFactorizations {D : Type*} [CommRing D] {Λ : Type*}\n    {size : Λ → ℕ} (p : (α : Λ) → Fin (size α) → D) : Prop :=\n  (∀ α i, Irreducible (p α i)) ∧\n    (∀ α i j, i ≠ j → ¬ Associated (p α i) (p α j))\n\n/-- Rachael Alvir, arXiv:1508.02432v1, Conjecture 14, with the graph defined on page 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (D₁ : Type u) (D₂ : Type v)\n    [CommRing D₁] [IsDomain D₁] [UniqueFactorizationMonoid D₁]\n    [CommRing D₂] [IsDomain D₂] [UniqueFactorizationMonoid D₂],\n    ∀ (I₁ : Ideal D₁) (I₂ : Ideal D₂),\n      I₁ ≠ ⊥ → I₂ ≠ ⊥ → I₁ ≠ ⊤ → I₂ ≠ ⊤ → ¬ I₁.IsMaximal → ¬ I₂.IsMaximal →\n      ∀ (Λ : Type w) (size : Λ → ℕ) (s : (α : Λ) → Fin (size α) → ℕ)\n        (p : (α : Λ) → Fin (size α) → D₁) (q : (α : Λ) → Fin (size α) → D₂),\n        (∀ α k, 0 < s α k) →\n        Alvir.irreducibleFactorizations p → Alvir.irreducibleFactorizations q →\n        Alvir.principalCover I₁ (fun α => ∏ k : Fin (size α), p α k ^ s α k) →\n        Alvir.principalCover I₂ (fun α => ∏ k : Fin (size α), q α k ^ s α k) →\n        Alvir.compressedGraphIso (D₁ ⧸ I₁) (D₂ ⧸ I₂)\n",
+    "state": "preparing",
+    "target_digest": "c41d68d8a737801dd7fe80bba6a50fd0ac051db8ccc01538c77f71474e135e45"
+  },
+  "target_id": "proposition"
+}
